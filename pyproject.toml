@@ -1,0 +1,135 @@
+[project]
+name = "agremiacao-espirita-pedro-II"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Felipe Abreu",email = "felipeabreu.rj@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "django (>=6.0,<7.0)",
+    "gunicorn (>=23.0.0,<24.0.0)",
+    "whitenoise (>=6.11.0,<7.0.0)",
+    "python-dotenv (>=1.2.1,<2.0.0)",
+    "django-redis (>=6.0.0,<7.0.0)",
+    "redis (>=7.1.0,<8.0.0)",
+]
+
+[tool.poetry]
+packages = [{include = "aepedroii", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+test = [
+    "pytest (>=9.0.2,<10.0.0)",
+    "pytest-django (>=4.11.1,<5.0.0)"
+]
+lint = [
+    "ruff (>=0.14.10,<0.15.0)"
+]
+dev = [
+    { include-group = "test" },
+    { include-group = "lint" },
+    "mypy (>=1.19.1,<2.0.0)",
+    "taskipy (>=1.14.1,<2.0.0)"
+]
+
+# ============================================================
+# Ruff - Linter, Formatter e Organizador de Imports
+# ============================================================
+[tool.ruff]
+src = ["src", "tests"]
+line-length = 100
+target-version = "py311"
+exclude = [
+    ".venv",
+    ".mypy_cache",
+    ".pytest_cache",
+    "migrations",
+]
+fix = true
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "I",
+    "B", "UP",
+    "SIM", "C4",
+]
+ignore = ["E501", "B008"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true
+skip-magic-trailing-comma = false
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+combine-as-imports = true
+force-single-line = false
+lines-between-types = 1
+
+# ============================================================
+# Pytest - Testes Automatizados
+# ============================================================
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-ra -q --disable-warnings"
+DJANGO_SETTINGS_MODULE = "src.aepedroii.setup.settings"
+
+# ============================================================
+# Mypy - Checagem de Tipo Estática
+# ============================================================
+[tool.mypy]
+python_version = "3.13"
+plugins = ["pydantic.mypy"]
+mypy_path = ["src"]
+ignore_missing_imports = true
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+strict_equality = true
+exclude = [
+    "tests/",
+    "migrations/",
+]
+
+# ============================================================
+# Scripts
+# ============================================================
+[tool.taskipy.tasks]
+# Validações de lint
+lint = "ruff check --fix ."
+format = "ruff format ."
+test = "pytest -v"
+
+# Django - Desenvolvimento
+dev = "python ./src/aepedroii/manage.py runserver"
+makemigrations = "python ./src/aepedroii/manage.py makemigrations"
+migrate = "python ./src/aepedroii/manage.py migrate"
+createsuperuser = "python ./src/aepedroii/manage.py createsuperuser"
+shell = "python ./src/aepedroii/manage.py shell"
+
+# Banco de dados
+db_reset = "python ./src/aepedroii/manage.py flush --no-input && python ./src/aepedroii/manage.py migrate"
+db_seed = "python ./src/aepedroii/manage.py loaddata fixtures/*.json"
+
+# Verificações gerais
+check-all = """
+    ruff check --fix . && \
+    ruff format . && \
+    poetry check && \
+    python ./src/aepedroii/manage.py check && \
+    pytest -v
+"""

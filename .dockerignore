@@ -1,0 +1,81 @@
+# Python
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+.venv/
+venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache/
+**/.cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+**/*.log
+.mypy_cache/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.ruff-cache/
+
+# IDEs e ferramentas de desenvolvimento
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Controle de versão e Docker
+.git/
+.gitignore
+.gitattributes
+.dockerignore
+docker-compose*.yml
+docker-compose*.yaml
+**/Dockerfile*
+*.md
+**/docker/
+!**/docker/docker-entrypoint.sh
+
+# Testes e desenvolvimento
+tests/
+.dev-contrib/
+.pre-commit-config.yaml
+.ruff.toml
+
+# Arquivos de ambiente e logs
+.env
+.env.*
+logs/
+**/*.log
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+staticfiles/
+
+# Dados e documentação
+docs/
+data/
+*.sql
+*.sqlite
+*.sqlite3
+!**/aepedroii/db.sqlite3
+*.db
+
+# Exclui todos os arquivos .js e .css na pasta static
+**/aepedroii/static/**/*.js
+**/aepedroii/static/**/*.css
+
+# Mas mantém os arquivos minificados
+!**/aepedroii/static/**/*.min.js
+!**/aepedroii/static/**/*.min.css

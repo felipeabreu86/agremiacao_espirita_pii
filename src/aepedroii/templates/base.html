@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+
+{% load static %}
+
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
+    <title>{{ nome_pagina }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/estilo.min.css' %}" />
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-dove logo-icon"></i>
+                <div class="logo-text">Agremiação Espírita <span>Pedro II</span></div>
+            </div>
+
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Início</a></li>
+                <li><a href="#alerts" class="nav-link">Novidades</a></li>
+                <li><a href="#about" class="nav-link">Sobre</a></li>
+                <li><a href="#activities" class="nav-link">Atividades</a></li>
+                <li><a href="#donations" class="nav-link">Doações</a></li>
+                <li><a href="#schedule" class="nav-link">Horários</a></li>
+                <li><a href="#contact" class="nav-link">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+    {% block content %}
+    {% endblock content %}
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">Agremiação Espírita <span>Pedro II</span></div>
+                    <p>Centro Espírita fundado em 1985, dedicado ao estudo, prática e divulgação da Doutrina Espírita e à prática da caridade cristã.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/agremiacao.espirita.pedro.ii/" class="social-icon" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/aepedroii" class="social-icon" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@aepedroii" class="social-icon" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.threads.com/@aepedroii?xmt=AQF02V4xa9WDe3TjWTjhEaXpoIrqFk0VTIC5f2Fj866XrgY" class="social-icon" target="_blank"><i class="fa-brands fa-threads"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#alerts">Novidades</a></li>
+                        <li><a href="#about">Sobre Nós</a></li>
+                        <li><a href="#activities">Atividades</a></li>
+                        <li><a href="#donations">Doações</a></li>
+                        <li><a href="#schedule">Horários</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Nossos Princípios</h3>
+                    <p>"Fora da caridade não há salvação" - Allan Kardec</p>
+                    <p>"Amai-vos uns aos outros" - Jesus Cristo</p>
+                    <p>"Nascer, morrer, renascer ainda e progredir sempre, tal é a lei" - Allan Kardec</p>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2026 Agremiação Espírita Pedro II. Todos os direitos reservados.</p>
+                <p>Site desenvolvido com amor e caridade.</p>
+            </div>
+        </div>
+    </footer>
+	<script src="{% static 'js/aepedroii.min.js' %}"></script>
+</body>
+</html>

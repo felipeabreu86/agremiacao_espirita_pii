@@ -1,0 +1,325 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>{{ nome_pagina }}</h1>
+            <p>Um espaço de amor, caridade e esclarecimento espiritual. Convidamos você a conhecer os ensinamentos de Allan Kardec e a praticar a caridade que transforma vidas.</p>
+            <a href="#about" class="btn btn-light">Conheça nossa casa</a>
+        </div>
+    </section>
+
+    <!-- Alerts/Novidades Section -->
+    <section class="alerts" id="alerts">
+        <div class="container">
+            <h2 class="section-title">Novidades e Avisos</h2>
+            {% if avisos_notificacoes %}
+            <div class="alerts-container">
+                <div class="alert-carousel">
+                    {% for aviso in avisos_notificacoes %}
+                        <div class="alert-slide {% if forloop.first %}active{% endif %}" id="slide{{ forloop.counter }}">
+                            <span class="alert-label important">{{ aviso.tipo_aviso }}</span>
+                            <h3 class="alert-title">{{ aviso.titulo }}</h3>
+                            <span class="alert-date">
+                                {% if aviso.data_evento %}
+                                    {{ aviso.data_evento|date:"d/m/Y" }}
+                                {% else %}
+                                    {{ aviso.data_criacao|date:"d/m/Y" }}
+                                {% endif %}
+                            </span>
+                            <p class="alert-description">{{ aviso.descricao|linebreaks }}</p>
+                            {% if aviso.mais_informacoes %}
+                                <button class="btn btn-info-modal" data-modal-id="modal-{{ forloop.counter }}">
+                                    Mais Informações
+                                </button>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="alert-controls">
+                    <button class="alert-prev" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="alert-dots">
+                        {% for aviso in avisos_notificacoes %}
+                            <span class="alert-dot {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.counter0 }}"></span>
+                        {% endfor %}
+                    </div>
+                    <button class="alert-next" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            {% else %}
+            <div class="alerts-container">
+                <div class="alert-carousel">
+                    <div class="alert-slide active" id="slide1">
+                        <span class="alert-label event">Bem-vindo</span>
+                        <h3 class="alert-title">Agremiação Espírita Pedro II</h3>
+                        <span class="alert-date">{{ "now"|date:"d/m/Y" }}</span>
+                        <p class="alert-description">Seja bem-vindo à nossa casa espírita. Confira nossas atividades e horários abaixo.</p>
+                        <a href="#activities" class="btn">Conheça Nossas Atividades</a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Sobre Nós</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Fundado em 1985, o Agremiação Espírita Pedro II tem como missão estudar, praticar e divulgar os princípios da Doutrina Espírita codificada por Allan Kardec.</p>
+                    <p>Nossa casa é um espaço de acolhimento e aprendizado, onde buscamos oferecer apoio espiritual e material àqueles que necessitam, sempre pautados nos valores cristãos de amor, caridade e humildade.</p>
+                    <p>Com uma equipe de trabalhadores dedicados, desenvolvemos diversas atividades voltadas ao estudo doutrinário, ao auxílio fraterno e à prática da caridade, conforme os ensinamentos de Jesus.</p>
+                    <a href="#activities" class="btn">Nossas Atividades</a>
+                </div>
+                <div class="about-image">
+                    <img src="{% static 'img/centro.png' %}" alt="Fachada Agremiação Espírita Pedro II">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="activities" id="activities">
+        <div class="container">
+            <h2 class="section-title">Nossas Atividades</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <i class="fas fa-book-open activity-icon"></i>
+                    <h3>Estudo Sistematizado</h3>
+                    <p>Encontros semanais para estudo aprofundado da Doutrina Espírita através das obras de Allan Kardec e autores espíritas contemporâneos.</p>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-hands-helping activity-icon"></i>
+                    <h3>Passes e Apoio Fraterno</h3>
+                    <p>Sessões de passes magnéticos e atendimento fraterno para auxiliar no reequilíbrio espiritual e emocional dos necessitados.</p>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-hand-holding-heart activity-icon"></i>
+                    <h3>Atendimento Social</h3>
+                    <p>Projetos de assistência e promoção social para famílias carentes, com distribuição de alimentos, roupas e orientação.</p>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-users activity-icon"></i>
+                    <h3>Evangelização Infantil</h3>
+                    <p>Atividades para crianças e jovens baseadas nos ensinamentos cristãos, com linguagem adequada para cada faixa etária.</p>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-pray activity-icon"></i>
+                    <h3>Preces e Vibrações</h3>
+                    <p>Encontros de prece coletiva para elevação espiritual e envio de vibrações positivas para os necessitados.</p>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-comments activity-icon"></i>
+                    <h3>Palestras Públicas</h3>
+                    <p>Palestras semanais abertas ao público sobre temas espíritas e cristãos, sempre com entrada franca.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donations Section -->
+    <section class="donations" id="donations">
+        <div class="container">
+            <h2 class="section-title">Faça uma Doação</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; font-size: 1.1rem;">
+                Sua doação é fundamental para mantermos nossas atividades e obras sociais. Com sua ajuda, podemos continuar assistindo famílias carentes, distribuindo alimentos e promovendo o estudo da Doutrina Espírita.
+            </p>
+            <div class="donations-grid">
+                <div class="donation-card">
+                    <i class="fas fa-qrcode donation-icon"></i>
+                    <h3>Doação via PIX</h3>
+                    <p>Faça sua doação instantaneamente usando o PIX. Escaneie o QR Code ou use a chave PIX abaixo:</p>
+                    <div class="donation-method">
+                        <p style="font-weight: 600; margin-bottom: 10px;">Chave PIX (CNPJ):</p>
+                        <div class="pix-code" id="pixCode">12.345.678/0001-90</div>
+                        <button class="copy-btn" id="copyPixBtn">
+                            <i class="fas fa-copy"></i> Copiar Chave PIX
+                        </button>
+                        <div style="margin-top: 20px;">
+                            <p style="font-weight: 600;">Beneficiário:</p>
+                            <p>Agremiação Espírita Pedro II</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="donation-card">
+                    <i class="fas fa-university donation-icon"></i>
+                    <h3>Transferência Bancária</h3>
+                    <p>Você também pode fazer sua doação por transferência bancária ou depósito em conta:</p>
+                    <div class="donation-method">
+                        <div class="bank-info">
+                            <p><strong>Banco:</strong> Banco do Brasil (001)</p>
+                            <p><strong>Agência:</strong> 1234-5</p>
+                            <p><strong>Conta Corrente:</strong> 98765-4</p>
+                            <p><strong>CNPJ:</strong> 12.345.678/0001-90</p>
+                            <p><strong>Favorecido:</strong> Agremiação Espírita Pedro II</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="donation-card">
+                    <i class="fas fa-hands donation-icon"></i>
+                    <h3>Doação de Materiais</h3>
+                    <p>Além de doações em dinheiro, também aceitamos:</p>
+                    <div class="donation-method">
+                        <ul style="text-align: left; padding-left: 20px; color: var(--dark);">
+                            <li>Alimentos não perecíveis</li>
+                            <li>Roupas e agasalhos</li>
+                            <li>Produtos de higiene pessoal</li>
+                            <li>Material de limpeza</li>
+                            <li>Livros espíritas (novos ou usados)</li>
+                        </ul>
+                        <p style="margin-top: 15px; color: var(--dark); font-size: 0.9rem;">
+                            As doações materiais podem ser entregues na recepção do centro, de segunda a sábado, das 8h às 18h.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-style: italic; max-width: 800px; margin: 0 auto;">
+                    "A caridade é o amor em ação. Cada contribuição, seja material ou espiritual, ajuda a construir um mundo mais justo e fraterno."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule">
+        <div class="container">
+            <h2 class="section-title">Nossos Horários</h2>
+            <div class="schedule-container">
+                <div class="schedule-card">
+                    <h3>Atividades Semanais</h3>
+                    <div class="schedule-item">
+                        <span>Segunda-feira</span>
+                        <span>19:30 - Estudo do Evangelho</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Terça-feira</span>
+                        <span>20:00 - Passes e Apoio Fraterno</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Quarta-feira</span>
+                        <span>19:30 - Estudo Sistematizado</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Quinta-feira</span>
+                        <span>20:00 - Palestra Pública</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Sábado</span>
+                        <span>15:00 - Evangelização Infantil</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Domingo</span>
+                        <span>10:00 - Prece Coletiva</span>
+                    </div>
+                </div>
+                <div class="schedule-card">
+                    <h3>Atendimento Social</h3>
+                    <div class="schedule-item">
+                        <span>Segunda a Sexta</span>
+                        <span>9:00 - 12:00</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Quarta-feira</span>
+                        <span>14:00 - 17:00</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Sábado</span>
+                        <span>9:00 - 11:00</span>
+                    </div>
+                    <p style="margin-top: 20px; font-style: italic;">Entrega de cestas básicas toda primeira quinta-feira do mês.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Endereço</h3>
+                            <p>Rua Lopes da Cruz, 192 - Méier<br>Rio de Janeiro - RJ, 20720-170</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Telefone</h3>
+                            <p>(31) 3456-7890</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>E-mail</h3>
+                            <p>aepedroii@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Funcionamento</h3>
+                            <p>Segunda a sexta: 8h às 18h<br>Sábado: 8h às 12h</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    {% include 'email_form.html' %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals para Mais Informações dos Avisos -->
+    {% for aviso in avisos_notificacoes %}
+        {% if aviso.mais_informacoes %}
+        <div class="modal" id="modal-{{ forloop.counter }}">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-header">
+                    <span class="modal-label">{{ aviso.tipo_aviso }}</span>
+                    <h2 class="modal-title">{{ aviso.titulo }}</h2>
+                    <span class="modal-date">
+                        {% if aviso.data_evento %}
+                            {{ aviso.data_evento|date:"d/m/Y" }}
+                        {% else %}
+                            {{ aviso.data_criacao|date:"d/m/Y" }}
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="modal-body">
+                    {{ aviso.mais_informacoes|linebreaks }}
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary modal-close-btn">Fechar</button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    {% endfor %}
+
+{% endblock content %}

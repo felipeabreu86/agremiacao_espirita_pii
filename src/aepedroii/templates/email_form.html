@@ -1,0 +1,79 @@
+<form id="contactForm" method="POST" action="{% url 'index' %}">
+    {% csrf_token %}
+
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+        {{ form.name }}
+        {% if form.name.errors %}
+        <div class="error-message">
+            {% for error in form.name.errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        {{ form.email }}
+        {% if form.email.errors %}
+        <div class="error-message">
+            {% for error in form.email.errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        {{ form.phone }}
+        {% if form.phone.errors %}
+        <div class="error-message">
+            {% for error in form.phone.errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        {{ form.assunto }}
+        {% if form.assunto.errors %}
+        <div class="error-message">
+            {% for error in form.assunto.errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="form-group">
+        {{ form.mensagem }}
+        {% if form.mensagem.errors %}
+        <div class="error-message">
+            {% for error in form.mensagem.errors %}
+            <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Mostrar erro geral do formulário (validação de email OU telefone) -->
+    {% if form.non_field_errors %}
+    <div class="error-message">
+        {% for error in form.non_field_errors %}
+        <div>{{ error }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <button type="submit" name="submit" class="btn btn-primary">Enviar Mensagem</button>
+</form>
