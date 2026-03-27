@@ -6,7 +6,7 @@ authors = [
     {name = "Felipe Abreu",email = "felipeabreu.rj@gmail.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.13,<4.0"
+requires-python = ">=3.12,<4.0"
 dependencies = [
     "django (>=6.0,<7.0)",
     "gunicorn (>=23.0.0,<24.0.0)",
@@ -90,7 +90,7 @@ DJANGO_SETTINGS_MODULE = "src.aepedroii.setup.settings"
 # Mypy - Checagem de Tipo Estática
 # ============================================================
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.12"
 plugins = ["pydantic.mypy"]
 mypy_path = ["src"]
 ignore_missing_imports = true

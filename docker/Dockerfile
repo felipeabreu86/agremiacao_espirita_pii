@@ -20,7 +20,7 @@ RUN set -ex \
     # Instalar dependências de build
     && apk add --no-cache --virtual .build-deps gcc musl-dev libffi-dev python3-dev openssl-dev \
     # Instalar Poetry
-    && pip install --no-cache-dir "poetry==$POETRY_VERSION" \
+    && pip install --no-cache-dir "poetry==$POETRY_VERSION" && poetry lock \
     # Instalar dependências da aplicação
     && poetry install --only main --no-root --no-interaction --no-ansi \
     # Remover dependências de build
